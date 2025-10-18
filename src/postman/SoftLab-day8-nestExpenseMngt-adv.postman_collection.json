@@ -1,0 +1,1056 @@
+{
+	"info": {
+		"_postman_id": "c7ce6b2c-4d4f-4a2a-a48d-2aed45dbbf13",
+		"name": "SoftLab-day8-nestExpenseMngt-adv",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "42762284"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "signup",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"mahfuz\",\n    \"email\": \"mahfuz@gmail.com\",\n    \"password\": \"mypass\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/auth/signup",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"auth",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"shishir@gmail.com\",\n    \"password\": \"mypass\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "users",
+			"item": [
+				{
+					"name": "get users by token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzg2ODQwLCJleHAiOjE3NjA3ODc3NDB9.dm2oCd2U1YvgR7Nsg2uU0uT6Du1ewtImStWNQ7I22OI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/users/me",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"users",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "categories",
+			"item": [
+				{
+					"name": "create new category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzA2NDE4LCJleHAiOjE3NjA3MDczMTh9.7hWte4_pd_ZB18VNHOM9TrapLNehf4IcIP1ffxYdazw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Travel\",\n    \"slug\": \"slug travel\",\n    \"color\": \"green\",\n    \"icon\": \"Travel Icon\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/categories/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"categories",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get category by user token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzg2ODQwLCJleHAiOjE3NjA3ODc3NDB9.dm2oCd2U1YvgR7Nsg2uU0uT6Du1ewtImStWNQ7I22OI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/categories",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update category by token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzA3NDg3LCJleHAiOjE3NjA3MDgzODd9.BNP0OTNh8-Q7TSY9fInSJjb0IqWCbqa4uOw9yR0qfYM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Food\",\n    \"slug\": \"edited slug to check\"\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/categories/68f23fa76638b2857886581e",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"categories",
+								"68f23fa76638b2857886581e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "soft delete category by token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzA4NTQxLCJleHAiOjE3NjA3MDk0NDF9.N5UE9Qqu8OslJNcQPSpgCLKZYo4OwKH2XP9dXLTmju8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/categories/68f23fa76638b2857886581e",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"categories",
+								"68f23fa76638b2857886581e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "restore soft deleted category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzA4NTQxLCJleHAiOjE3NjA3MDk0NDF9.N5UE9Qqu8OslJNcQPSpgCLKZYo4OwKH2XP9dXLTmju8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/categories/68f23fa76638b2857886581e/restore",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"categories",
+								"68f23fa76638b2857886581e",
+								"restore"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Expenses",
+			"item": [
+				{
+					"name": "create new expense",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzA5NjQyLCJleHAiOjE3NjA3MTA1NDJ9.hTVeILBC5XFevY-WchQpoDDdaS1S7t6VJkqohjZ05oY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Grocery shopping\",\n  \"amount\": 1250.50,\n  \"categoryId\": \"68f23fa76638b2857886581e\",\n  \"date\": \"2025-10-17T18:30:00.000Z\",\n  \"note\": \"Bought essentials from local market\",\n  \"paymentMethod\": \"cash\",\n  \"tags\": [\"food\", \"monthly\", \"essentials\"]\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/expenses/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"expenses",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all expenses using token",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzExNDQ3LCJleHAiOjE3NjA3MTIzNDd9.5KDGtItoORa--_KCSiD9eJ9lAG5W6P44rWcF_lxYZYI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/expenses",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"expenses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "export expenses using filter with token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzExNDQ3LCJleHAiOjE3NjA3MTIzNDd9.5KDGtItoORa--_KCSiD9eJ9lAG5W6P44rWcF_lxYZYI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/expenses/export",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"expenses",
+								"export"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update expenses with token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzEwMTYzLCJleHAiOjE3NjA3MTEwNjN9.JGLdZ_0FDRhkLJPxdo0W_oHfaSTxkwE-EzoMEPgFtqk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Grocery shopping updated\",\n  \"amount\": 3250.50,\n  \"date\": \"2025-10-17T18:30:00.000Z\",\n  \"note\": \"Bought essentials from kuratoli market\",\n  \"paymentMethod\": \"cash\",\n  \"tags\": [\"food\", \"monthly\", \"essentials\", \"accesoriess\"]\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/expenses/68f24c595f4aeafa8596517c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"expenses",
+								"68f24c595f4aeafa8596517c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "soft delete expense by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzEwMTYzLCJleHAiOjE3NjA3MTEwNjN9.JGLdZ_0FDRhkLJPxdo0W_oHfaSTxkwE-EzoMEPgFtqk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/expenses/68f24c595f4aeafa8596517c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"expenses",
+								"68f24c595f4aeafa8596517c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "restore soft deleted expense",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzEwNjM2LCJleHAiOjE3NjA3MTE1MzZ9.YJHHPY6RrvzLgHQkdiEIiJvtIFnpAPXjeMWOp0zuuis",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/expenses/68f24c595f4aeafa8596517c/restore",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"expenses",
+								"68f24c595f4aeafa8596517c",
+								"restore"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "attach new receipt in expense",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzgxNTgzLCJleHAiOjE3NjA3ODI0ODN9.gg5P0RWiNUdYk8nkbKijaTbmae8g3utr-QQGpLpPniQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fileId\": \"e7af817c-1fd1-497c-926f-1f5a4684cb27.jpg\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/expenses/68f24c935f4aeafa8596517f/receipt",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"expenses",
+								"68f24c935f4aeafa8596517f",
+								"receipt"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "detach receipt from expense",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzgxODQ1LCJleHAiOjE3NjA3ODI3NDV9.eqvkQDJjGbkXllVCBAGV3pzkuTZggVHEBIils-KdTVY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fileId\": null\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/expenses/68f24c935f4aeafa8596517f/receipt",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"expenses",
+								"68f24c935f4aeafa8596517f",
+								"receipt"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "budgets",
+			"item": [
+				{
+					"name": "create new budget",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzEzNzg5LCJleHAiOjE3NjA3MTQ2ODl9.Nz-MFoxxDYo7IEbQT_5FXv1fBImV9w6FAxv_GFuRpl4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"month\": \"2025-10\",\n  \"limit\": 5000,\n  \"categoryId\": \"68f23fa76638b2857886581e\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/budgets/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"budgets",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all budgets",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzEzNzg5LCJleHAiOjE3NjA3MTQ2ODl9.Nz-MFoxxDYo7IEbQT_5FXv1fBImV9w6FAxv_GFuRpl4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/budgets",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"budgets"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update budget by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzEzNzg5LCJleHAiOjE3NjA3MTQ2ODl9.Nz-MFoxxDYo7IEbQT_5FXv1fBImV9w6FAxv_GFuRpl4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"month\": \"2025-10\",\n  \"limit\": 7000\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/budgets/68f25cd5f8ef4ee9a758cf9a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"budgets",
+								"68f25cd5f8ef4ee9a758cf9a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "permanently delete budget",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzEzNzg5LCJleHAiOjE3NjA3MTQ2ODl9.Nz-MFoxxDYo7IEbQT_5FXv1fBImV9w6FAxv_GFuRpl4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/budgets/68f25cd5f8ef4ee9a758cf9a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"budgets",
+								"68f25cd5f8ef4ee9a758cf9a"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Recurring-expenses",
+			"item": [
+				{
+					"name": "create new rec-expense",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzcyMjA3LCJleHAiOjE3NjA3NzMxMDd9.SYiFOwUnM4B3jX-hAT4BFguEbpKu23O55aA0vK_mSm8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Monthly Grocery Subscription\",\n  \"amount\": 2500,\n  \"categoryId\": \"652f1a3b9c8e4a001f5e2d7c\",\n  \"cadence\": \"monthly\",\n  \"startDate\": \"2025-10-01\",\n  \"endDate\": \"2026-03-31\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/recurring-expenses/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"recurring-expenses",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all rec-expenses",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzcyMjA3LCJleHAiOjE3NjA3NzMxMDd9.SYiFOwUnM4B3jX-hAT4BFguEbpKu23O55aA0vK_mSm8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/recurring-expenses/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"recurring-expenses",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update rec-expense",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzcyMjA3LCJleHAiOjE3NjA3NzMxMDd9.SYiFOwUnM4B3jX-hAT4BFguEbpKu23O55aA0vK_mSm8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Updated Grocery Budget\",\n  \"amount\": 2800,\n  \"categoryId\": \"652f1a3b9c8e4a001f5e2d7c\",\n  \"cadence\": \"weekly\",\n  \"startDate\": \"2025-10-20\",\n  \"endDate\": \"2026-04-20\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/recurring-expenses/68f340ea76e82df1e6e52df3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"recurring-expenses",
+								"68f340ea76e82df1e6e52df3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzcyMjA3LCJleHAiOjE3NjA3NzMxMDd9.SYiFOwUnM4B3jX-hAT4BFguEbpKu23O55aA0vK_mSm8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/recurring-expenses/68f340ea76e82df1e6e52df3?permanent=true",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"recurring-expenses",
+								"68f340ea76e82df1e6e52df3"
+							],
+							"query": [
+								{
+									"key": "permanent",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "reports",
+			"item": [
+				{
+					"name": "Get Summary report",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzc1ODIxLCJleHAiOjE3NjA3NzY3MjF9.mTwPsPtx3qDijeTF77hT7fFNWFnGx12og6bNUlflsSE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/reports/summary?month=2025-10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"reports",
+								"summary"
+							],
+							"query": [
+								{
+									"key": "month",
+									"value": "2025-10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get trend report",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzc1ODIxLCJleHAiOjE3NjA3NzY3MjF9.mTwPsPtx3qDijeTF77hT7fFNWFnGx12og6bNUlflsSE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/reports/trend?from=2025-08&to=2025-10&movingAverage=true",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"reports",
+								"trend"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "2025-08"
+								},
+								{
+									"key": "to",
+									"value": "2025-10"
+								},
+								{
+									"key": "movingAverage",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "file uploads",
+			"item": [
+				{
+					"name": "upload receipt",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzgwMzY3LCJleHAiOjE3NjA3ODEyNjd9.I-DrIMPgn43ATWj588PEJw8VxDDui97GXwwiGLdOk8U",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "postman-cloud:///1f0ac067-17f6-4140-99af-97f895d57617"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/uploads/receipt",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"uploads",
+								"receipt"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "view reciept",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGYyMTJiMWE4M2U5NTA0YzBiYTZkMjMiLCJlbWFpbCI6InNoaXNoaXJAZ21haWwuY29tIiwiaWF0IjoxNzYwNzgwMzY3LCJleHAiOjE3NjA3ODEyNjd9.I-DrIMPgn43ATWj588PEJw8VxDDui97GXwwiGLdOk8U",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/uploads/receipts/e7af817c-1fd1-497c-926f-1f5a4684cb27.jpg",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"uploads",
+								"receipts",
+								"e7af817c-1fd1-497c-926f-1f5a4684cb27.jpg"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
